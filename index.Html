@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>جدول المحاضرات الدراسي</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📚 جدول المحاضرات الدراسي</h1>
+
+        <!-- لوحة المعلومات (Dashboard) -->
+        <div class="dashboard">
+            <div class="stat-card">
+                <h3>إجمالي المطلوب</h3>
+                <span id="statTotal">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي المدفوع</h3>
+                <span id="statPaid">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>إجمالي المتبقي</h3>
+                <span id="statRemaining">0</span>
+            </div>
+        </div>
+
+        <!-- نموذج الإدخال -->
+        <form class="lecture-form" id="lectureForm">
+            <div class="form-group">
+                <label>اسم المحاضرة</label>
+                <input type="text" id="courseName" placeholder="مثال: برمجة ويب" required>
+            </div>
+            <div class="form-group">
+                <label>اسم الدكتور</label>
+                <input type="text" id="doctorName" placeholder="مثال: د. أحمد" required>
+            </div>
+            <div class="form-group">
+                <label>اسم العميل (الطالب)</label>
+                <input type="text" id="clientName" placeholder="اسم العميل" required>
+            </div>
+            <div class="form-group">
+                <label>المواعيد (3 أيام - ساعة لكل محاضرة)</label>
+                
+                <!-- الموعد الأول -->
+                <div class="schedule-row">
+                    <select id="day1" required>
+                        <option value="">اختر اليوم 1</option>
+                        <option value="السبت">السبت</option>
+                        <option value="الأحد">الأحد</option>
+                        <option value="الاثنين">الاثنين</option>
+                        <option value="الثلاثاء">الثلاثاء</option>
+                        <option value="الأربعاء">الأربعاء</option>
+                        <option value="الخميس">الخميس</option>
+                        <option value="الجمعة">الجمعة</option>
+                    </select>
+                    <input type="time" id="time1" required>
+                </div>
+
+                <!-- الموعد الثاني -->
+                <div class="schedule-row">
+                    <select id="day2" required>
+                        <option value="">اختر اليوم 2</option>
+                        <option value="السبت">السبت</option>
+                        <option value="الأحد">الأحد</option>
+                        <option value="الاثنين">الاثنين</option>
+                        <option value="الثلاثاء">الثلاثاء</option>
+                        <option value="الأربعاء">الأربعاء</option>
+                        <option value="الخميس">الخميس</option>
+                        <option value="الجمعة">الجمعة</option>
+                    </select>
+                    <input type="time" id="time2" required>
+                </div>
+
+                <!-- الموعد الثالث -->
+                <div class="schedule-row">
+                    <select id="day3" required>
+                        <option value="">اختر اليوم 3</option>
+                        <option value="السبت">السبت</option>
+                        <option value="الأحد">الأحد</option>
+                        <option value="الاثنين">الاثنين</option>
+                        <option value="الثلاثاء">الثلاثاء</option>
+                        <option value="الأربعاء">الأربعاء</option>
+                        <option value="الخميس">الخميس</option>
+                        <option value="الجمعة">الجمعة</option>
+                    </select>
+                    <input type="time" id="time3" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>عدد الطلاب</label>
+                <input type="number" id="studentCount" placeholder="العدد" required>
+            </div>
+            <div class="form-group">
+                <label>المبلغ الكلي</label>
+                <input type="number" id="totalAmount" placeholder="إجمالي السعر" required>
+            </div>
+            <div class="form-group">
+                <label>المبلغ المدفوع</label>
+                <input type="number" id="paidAmount" placeholder="المدفوع حالياً" required>
+            </div>
+            <div class="form-group">
+                <label>الغياب</label>
+                <input type="number" id="absence" placeholder="عدد الغياب" required>
+            </div>
+            <div class="form-group">
+                <label>حالة الكورس</label>
+                <select id="courseStatus" required>
+                    <option value="نشط">نشط</option>
+                    <option value="مكتمل">مكتمل</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>نوع الكورس</label>
+                <select id="courseType" required>
+                    <option value="عادي">عادي</option>
+                    <option value="مكثف">مكثف</option>
+                    <option value="برايفيت">برايفيت</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>مدة المحاضرة (للبرايفيت)</label>
+                <input type="number" id="courseDuration" placeholder="عدد الساعات" step="0.5" min="0.5">
+            </div>
+            <button type="submit" class="btn-add" id="addBtn">إضافة للمحاضرات</button>
+        </form>
+
+        <!-- الجدول -->
+        <div class="table-responsive">
+            <table id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>المحاضرة</th>
+                        <th>الدكتور</th>
+                        <th>العميل</th>
+                        <th>اليوم</th>
+                        <th>عدد الطلاب</th>
+                        <th>المبلغ الكلي</th>
+                        <th>المدفوع</th>
+                        <th>المتبقي</th>
+                        <th>الغياب</th>
+                        <th>الحالة</th>
+                        <th>النوع</th>
+                        <th>البدء</th>
+                        <th>الانتهاء</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم إضافة الصفوف هنا بالجافاسكربت -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- حاوية الإشعارات -->
+        <div class="toast-container" id="toastContainer"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

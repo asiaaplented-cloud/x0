@@ -1,0 +1,365 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+:root {
+    /* لوحة ألوان احترافية (كحلي) */
+    --primary-color: #192a56;   /* كحلي غامق */
+    --secondary-color: #273c75; /* كحلي متوسط */
+    --accent-color: #0097e6;    /* أزرق زاهي للتمييز */
+    --button-color: #40739e;    /* أزرق معدني */
+    --bg-color: #f5f6fa;        /* رمادي فاتح مريح */
+    --text-color: #2f3640;      /* رمادي غامق */
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    direction: rtl;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 20px auto;
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    font-size: 2.2rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 0px rgba(25, 42, 86, 0.1);
+}
+
+/* تنسيق لوحة المعلومات (Dashboard) */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border-bottom: 4px solid var(--accent-color);
+}
+
+.stat-card h3 { color: var(--primary-color); font-size: 1.1rem; margin-bottom: 10px; }
+.stat-card span { font-size: 1.8rem; font-weight: bold; color: var(--secondary-color); }
+
+/* تنسيق النموذج */
+.lecture-form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 50px;
+    background: #f8f9fa;
+    padding: 30px;
+    border-radius: 20px;
+    border: 1px solid #dcdde1;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px 15px;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background-color: white;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+/* تنسيق صفوف المواعيد */
+.schedule-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.schedule-row select,
+.schedule-row input {
+    flex: 1;
+}
+
+.btn-add {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, var(--primary-color), var(--button-color));
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: inherit;
+    margin-top: 10px;
+}
+
+.btn-add:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(25, 42, 86, 0.3);
+}
+
+/* تنسيق الجدول */
+.table-responsive {
+    overflow-x: auto;
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 700px;
+}
+
+thead {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+th, td {
+    padding: 18px 15px;
+    text-align: center;
+    border-bottom: 1px solid #f1f2f6;
+}
+
+th {
+    font-weight: 600;
+    font-size: 1rem;
+    white-space: nowrap;
+}
+
+tbody tr {
+    transition: all 0.3s ease;
+    border-left: 4px solid transparent; /* تجهيز الشريط الجانبي */
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f8f9fa; /* لون خلفية مختلف للصفوف الزوجية للوضوح */
+}
+
+tbody tr:hover {
+    background-color: #ffffff;
+    transform: scale(1.01); /* تكبير بسيط للصف */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1); /* ظل لإبراز الصف */
+    border-left-color: var(--accent-color); /* تلوين الشريط الجانبي */
+    z-index: 10;
+    position: relative;
+}
+
+/* تحسينات إضافية للأزرار داخل الجدول مستقبلاً */
+button {
+    font-family: 'Cairo', sans-serif;
+}
+
+/* تنسيق صندوق الأيام (جديد) */
+.days-box {
+    background-color: var(--white);
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    text-align: center;
+    border-top: 4px solid var(--accent-color);
+}
+
+.days-box h2 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+
+.days-content {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* تنسيق كبسولات الأيام (UI Tips) */
+.days-content span {
+    background-color: #eef2f7;
+    padding: 10px 20px;
+    border-radius: 50px; /* حواف دائرية بالكامل */
+    color: var(--secondary-color);
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* حركة انسيابية */
+    cursor: default;
+}
+
+.days-content span:hover {
+    background-color: var(--accent-color);
+    color: white;
+    transform: translateY(-5px); /* ارتفاع للأعلى */
+    box-shadow: 0 8px 15px rgba(0, 151, 230, 0.3);
+}
+
+/* تنسيق زر GitHub */
+.btn-github {
+    display: inline-block;
+    background-color: #24292e; /* لون GitHub الرسمي */
+    color: var(--white);
+    padding: 12px 25px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: all 0.3s ease;
+}
+
+.btn-github:hover {
+    background-color: #1b1f23;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+}
+
+/* زر السداد */
+.btn-pay {
+    background-color: #f1c40f; /* أصفر للانتظار */
+    color: #2c3e50;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-left: 5px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.btn-pay.paid {
+    background-color: #2ed573; /* أخضر عند الدفع */
+    color: white;
+}
+
+/* زر الحذف في الجدول */
+.delete-btn {
+    background-color: #ff4757;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-size: 0.9rem;
+    font-family: inherit;
+}
+
+.delete-btn:hover {
+    background-color: #ff6b81;
+}
+
+/* نظام الإشعارات الضوئية (Toast Notifications) */
+.toast-container {
+    position: fixed;
+    top: 20px;
+    left: 20px; /* يظهر في اليسار لعدم حجب المحتوى العربي */
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    pointer-events: none; /* يسمح بالنقر من خلال الحاوية */
+}
+
+.toast {
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 280px;
+    border-right: 5px solid #ccc;
+    animation: slideInLeft 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    opacity: 0;
+    transform: translateX(-100%);
+    pointer-events: auto;
+}
+
+.toast.success { border-right-color: #2ed573; }
+.toast.success .toast-icon { color: #2ed573; }
+
+.toast.error { border-right-color: #ff4757; }
+.toast.error .toast-icon { color: #ff4757; }
+
+.toast-icon { font-size: 1.2rem; font-weight: bold; }
+.toast-message { font-weight: 600; color: var(--text-color); font-size: 0.9rem; }
+
+@keyframes slideInLeft {
+    0% { opacity: 0; transform: translateX(-100%); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOutLeft {
+    0% { opacity: 1; transform: translateX(0); }
+    100% { opacity: 0; transform: translateX(-100%); }
+}
+
+/* تحسينات للموبايل (Android/iOS) */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    .container {
+        padding: 20px;
+        margin: 10px auto;
+    }
+    h1 {
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+    }
+}
+
+/* شارة العميل المميز */
+.badge-distinguished {
+    background-color: #f1c40f;
+    color: #2c3e50;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
